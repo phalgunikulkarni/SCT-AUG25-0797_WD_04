@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List Manager</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>✅ My To-Do Lists</h1>
+        
+        
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-number" id="totalTasks">0</div>
+                <div class="stat-label">Total Tasks</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="completedTasks">0</div>
+                <div class="stat-label">Completed</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="pendingTasks">0</div>
+                <div class="stat-label">Pending</div>
+            </div>
+        </div>
+
+        
+        <div class="input-section">
+            <div class="input-row">
+                <input type="text" id="taskInput" placeholder="Enter a new task..." maxlength="200">
+                <input type="datetime-local" id="dueDateInput">
+                <select id="listSelect">
+                    <option value="Personal">Personal</option>
+                    <option value="Work">Work</option>
+                    <option value="Shopping">Shopping</option>
+                </select>
+                <button class="btn btn-primary" onclick="addTask()">Add Task</button>
+            </div>
+            <div class="input-row">
+                <input type="text" id="newListInput" placeholder="Create new list..." maxlength="50">
+                <button class="btn btn-secondary" onclick="createNewList()">Create List</button>
+            </div>
+        </div>
+
+        
+        <div class="filters">
+            <button class="btn filter-btn active" onclick="filterTasks('all')">All Tasks</button>
+            <button class="btn filter-btn" onclick="filterTasks('pending')">Pending</button>
+            <button class="btn filter-btn" onclick="filterTasks('completed')">Completed</button>
+            <button class="btn filter-btn" onclick="filterTasks('overdue')">Overdue</button>
+            <select id="listFilter" onchange="filterByList()">
+                <option value="all">All Lists</option>
+                <option value="Personal">Personal</option>
+                <option value="Work">Work</option>
+                <option value="Shopping">Shopping</option>
+            </select>
+        </div>
+
+        
+        <div class="list-section">
+            <div class="list-header">
+                <div class="list-name">My Tasks</div>
+            </div>
+            <div id="tasksList">
+                <div class="empty-state">
+                    <h3>No tasks yet!</h3>
+                    <p>Add your first task above to get started.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="logic.js"></script>
+</body>
+</html>
